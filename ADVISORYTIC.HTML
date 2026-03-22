@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADVISORYTIC EDUEXPERT | Asesoría Educativa Virtual</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,700&family=Outfit:wght@200;300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --black: #000000;
+      --black2: #080808;
+      --black3: #101010;
+      --black4: #181818;
+      --black5: #202020;
+      --grey1: #2a2a2a;
+      --grey2: #3a3a3a;
+      --grey3: #505050;
+      --grey4: #707070;
+      --grey5: #909090;
+      --grey6: #b0b0b0;
+      --grey7: #d0d0d0;
+      --white: #f5f5f5;
+      --pure: #ffffff;
+      --accent: #c8c8c8;
+      --line: rgba(255, 255, 255, 0.07);
+      --line2: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--black);
+      color: var(--grey7);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CURSOR ── */
+    #dot {
+      width: 6px;
+      height: 6px;
+      background: var(--white);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    #ring {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--grey4);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform .4s cubic-bezier(.16, 1, .3, 1);
+      opacity: .5;
+    }
+
+    /* ── GRAIN ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ── LOADER ── */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 8000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity .9s ease .2s, visibility .9s ease .2s;
+    }
+
+    #loader.gone {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-wordmark {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .3rem;
+      opacity: 0;
+      animation: lup .6s ease .2s forwards;
+    }
+
+    .lw-top {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+
+    .lw-bot {
+      font-size: .65rem;
+      font-weight: 300;
+      color: var(--grey4);
+      letter-spacing: .5em;
+      text-transform: uppercase;
+    }
+
+    .loader-track {
+      width: 160px;
+      height: 1px;
+      background: var(--grey1);
+      margin-top: 2rem;
+      overflow: hidden;
+      opacity: 0;
+      animation: lup .4s ease .5s forwards;
+    }
+
+    .loader-fill {
+      height: 100%;
+      width: 0;
+      background: var(--grey5);
+      animation: lfill 1.4s ease .5s forwards;
+    }
+
+    @keyframes lup {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes lfill {
+      to {
+        width: 100%;
+      }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      padding: 1.3rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, .92);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: .58rem;
+      font-weight: 300;
+      color: var(--grey4);
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      margin-top: .2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--grey4);
+      text-decoration: none;
+      font-size: .76rem;
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: color .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-btn {
+      border: 1px solid var(--grey3) !important;
+      color: var(--grey6) !important;
+      padding: .5rem 1.5rem;
+      font-size: .72rem !important;
+      transition: all .3s !important;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--grey6) !important;
+      color: var(--white) !important;
+      background: rgba(255, 255, 255, .04) !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 9rem 4rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle grid */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: .5;
+    }
+
+    /* vignette */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 40%, var(--black) 100%);
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 255, 255, .025) 0%, transparent 70%);
+      top: 50%;
+      left: 55%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--grey2);
+      color: var(--grey5);
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: .38rem 1rem;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: up .7s ease .5s forwards;
+    }
+
+    .pill-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--grey5);
+      border-radius: 50%;
+      animation: blink 2.5s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .2;
+      }
+    }
+
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 5.5vw, 5.5rem);
+      line-height: 1.03;
+      font-weight: 700;
+      color: var(--white);
+      opacity: 0;
+      animation: up .8s ease .55s forwards;
+    }
+
+    .hero-h1 .it {
+      font-style: italic;
+      color: var(--grey6);
+      display: block;
+    }
+
+    .hero-h1 .dim {
+      color: var(--grey4);
+    }
+
+    .hero-p {
+      margin-top: 1.8rem;
+      font-size: .95rem;
+      color: var(--grey5);
+      line-height: 1.85;
+      font-weight: 300;
+      max-width: 530px;
+      opacity: 0;
+      animation: up .8s ease .65s forwards;
+    }
+
+    .hero-p strong {
+      color: var(--grey7);
+      font-weight: 500;
+    }
+
+    .hero-acts {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-top: 2.8rem;
+      opacity: 0;
+      animation: up .8s ease .75s forwards;
+    }
+
+    .btn-main {
+      background: var(--white);
+      color: var(--black);
+      padding: .9rem 2.2rem;
+      font-weight: 700;
+      font-size: .82rem;
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+      letter-spacing: .06em;
+      cursor: none;
+      transition: all .3s;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .btn-main:hover {
+      background: var(--grey7);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(255, 255, 255, .1);
+    }
+
+    .btn-ghost-link {
+      color: var(--grey4);
+      font-size: .82rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      transition: color .3s;
+      letter-spacing: .04em;
+    }
+
+    .btn-ghost-link:hover {
+      color: var(--grey7);
+    }
+
+    .btn-ghost-link::after {
+      content: '→';
+      transition: transform .3s;
+    }
+
+    .btn-ghost-link:hover::after {
+      transform: translateX(5px);
+    }
+
+    .hero-nums {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--line);
+      opacity: 0;
+      animation: up .8s ease .85s forwards;
+    }
+
+    .num-v {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .num-l {
+      font-size: .67rem;
+      color: var(--grey4);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-top: .35rem;
+    }
+
+    /* HERO RIGHT */
+    .hero-right {
+      opacity: 0;
+      animation: fadein 1.2s ease .7s forwards;
+    }
+
+    .h-card {
+      background: var(--black3);
+      border: 1px solid var(--grey1);
+      padding: 2.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .h-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--grey3), transparent);
+    }
+
+    .hc-top {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.6rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hc-av {
+      width: 60px;
+      height: 60px;
+      background: var(--black5);
+      border: 1px solid var(--grey2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--grey6);
+      flex-shrink: 0;
+    }
+
+    .hc-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .hc-role {
+      font-size: .72rem;
+      color: var(--grey4);
+      margin-top: .2rem;
+      letter-spacing: .05em;
+    }
+
+    .hc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .tag {
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      padding: .26rem .7rem;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--grey2);
+      color: var(--grey5);
+      transition: border-color .3s, color .3s;
+    }
+
+    .tag:hover {
+      border-color: var(--grey4);
+      color: var(--grey7);
+    }
+
+    .hc-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: .6rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .hcs {
+      text-align: center;
+    }
+
+    .hcs-n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--grey6);
+    }
+
+    .hcs-l {
+      font-size: .6rem;
+      color: var(--grey4);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-top: .2rem;
+    }
+
+    .online-badge {
+      position: absolute;
+      bottom: -16px;
+      right: 1.5rem;
+      background: var(--black4);
+      border: 1px solid var(--grey2);
+      padding: .5rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .7rem;
+      color: var(--grey6);
+    }
+
+    .ob-dot {
+      width: 6px;
+      height: 6px;
+      background: #5a5a5a;
+      border-radius: 50%;
+      animation: blink 2s infinite;
+    }
+
+    /* skill bars */
+    .skill-rows {
+      margin-top: 2.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+    }
+
+    .sk-row {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+    }
+
+    .sk-name {
+      font-size: .72rem;
+      color: var(--grey4);
+      width: 135px;
+      flex-shrink: 0;
+      letter-spacing: .03em;
+    }
+
+    .sk-track {
+      flex: 1;
+      height: 2px;
+      background: var(--grey1);
+      overflow: hidden;
+    }
+
+    .sk-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--grey3), var(--grey6));
+      width: 0;
+      transition: width 1.8s cubic-bezier(.25, .8, .25, 1);
+    }
+
+    .sk-pct {
+      font-size: .68rem;
+      color: var(--grey3);
+      width: 28px;
+      text-align: right;
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadein {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ── DIVIDER ── */
+    .div-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--grey2), transparent);
+      margin: 0 4rem;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 7rem 4rem;
+    }
+
+    .s-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--grey4);
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      margin-bottom: .9rem;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: var(--grey3);
+    }
+
+    .s-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      color: var(--white);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .s-title em {
+      color: var(--grey6);
+      font-style: italic;
+    }
+
+    /* ── SERVICIOS ── */
+    .servicios {
+      background: var(--black2);
+    }
+
+    .s-head {
+      max-width: 600px;
+      margin: 0 auto 4.5rem;
+      text-align: center;
+    }
+
+    .s-head .eyebrow {
+      justify-content: center;
+    }
+
+    .s-head .eyebrow::before {
+      display: none;
+    }
+
+    .s-head p {
+      font-size: .88rem;
+      color: var(--grey4);
+      line-height: 1.8;
+      margin-top: .8rem;
+    }
+
+    .srv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--grey1);
+      border: 1px solid var(--grey1);
+    }
+
+    .srv-card {
+      background: var(--black);
+      padding: 2.2rem 2rem;
+      position: relative;
+      transition: background .35s;
+      cursor: none;
+    }
+
+    .srv-card:hover {
+      background: var(--black3);
+    }
+
+    .srv-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--grey3);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s cubic-bezier(.25, .8, .25, 1);
+    }
+
+    .srv-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .srv-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--grey1);
+      line-height: 1;
+      position: absolute;
+      top: .8rem;
+      right: 1.2rem;
+      transition: color .4s;
+    }
+
+    .srv-card:hover .srv-num {
+      color: var(--grey2);
+    }
+
+    .srv-ico {
+      font-size: 1.6rem;
+      width: 46px;
+      height: 46px;
+      background: var(--black4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      transition: background .3s;
+    }
+
+    .srv-card:hover .srv-ico {
+      background: var(--black5);
+    }
+
+    .srv-h {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: .5rem;
+      font-weight: 700;
+    }
+
+    .srv-p {
+      font-size: .8rem;
+      color: var(--grey4);
+      line-height: 1.65;
+    }
+
+    .srv-ul {
+      margin-top: 1.2rem;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+
+    .srv-ul li {
+      font-size: .75rem;
+      color: var(--grey4);
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+      line-height: 1.5;
+    }
+
+    .srv-ul li::before {
+      content: '—';
+      color: var(--grey3);
+      flex-shrink: 0;
+    }
+
+    /* ── PLATAFORMAS ── */
+    .plataformas {
+      background: var(--black);
+    }
+
+    .plat-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .plat-left .s-title {
+      margin-bottom: 1.2rem;
+    }
+
+    .plat-left p {
+      font-size: .88rem;
+      color: var(--grey4);
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+
+    .plat-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .pf-ico {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      background: var(--black4);
+      border: 1px solid var(--grey2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+    }
+
+    .pf-txt h4 {
+      font-size: .82rem;
+      color: var(--grey7);
+      margin-bottom: .2rem;
+      font-weight: 600;
+    }
+
+    .pf-txt p {
+      font-size: .76rem;
+      color: var(--grey4);
+      line-height: 1.6;
+    }
+
+    .plat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--grey1);
+      border: 1px solid var(--grey1);
+    }
+
+    .plat-item {
+      background: var(--black);
+      padding: 1.5rem 1.4rem;
+      display: flex;
+      align-items: flex-start;
+      gap: .9rem;
+      transition: background .3s;
+      cursor: none;
+    }
+
+    .plat-item:hover {
+      background: var(--black3);
+    }
+
+    .plat-ico-box {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      background: var(--black4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .plat-nm {
+      font-size: .85rem;
+      color: var(--white);
+      font-weight: 600;
+      margin-bottom: .2rem;
+    }
+
+    .plat-ds {
+      font-size: .73rem;
+      color: var(--grey4);
+      line-height: 1.5;
+    }
+
+    /* ── PROCESO ── */
+    .proceso {
+      background: var(--black2);
+    }
+
+    .proc-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .proc-left p {
+      font-size: .88rem;
+      color: var(--grey4);
+      line-height: 1.8;
+      margin-top: 1.2rem;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 28px;
+      bottom: 28px;
+      width: 1px;
+      background: linear-gradient(180deg, var(--grey2), var(--grey1), transparent);
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step:last-child {
+      border-bottom: none;
+    }
+
+    .step-n {
+      width: 40px;
+      height: 40px;
+      background: var(--black);
+      border: 1px solid var(--grey2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--grey5);
+      flex-shrink: 0;
+      z-index: 1;
+      transition: border-color .3s, color .3s;
+    }
+
+    .step:hover .step-n {
+      border-color: var(--grey4);
+      color: var(--white);
+    }
+
+    .step-h {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: .4rem;
+      font-weight: 700;
+    }
+
+    .step-p {
+      font-size: .82rem;
+      color: var(--grey4);
+      line-height: 1.65;
+    }
+
+    /* ── TESTIMONIOS ── */
+    .testimonios {
+      background: var(--black);
+    }
+
+    .test-top {
+      margin-bottom: 3.5rem;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--grey1);
+      border: 1px solid var(--grey1);
+    }
+
+    .test-card {
+      background: var(--black);
+      padding: 2rem;
+      position: relative;
+      transition: background .35s;
+      cursor: none;
+    }
+
+    .test-card:hover {
+      background: var(--black3);
+    }
+
+    .tq {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      line-height: 1;
+      color: var(--grey2);
+      position: absolute;
+      top: .2rem;
+      right: 1.2rem;
+    }
+
+    .t-stars {
+      color: var(--grey5);
+      font-size: .78rem;
+      letter-spacing: .1em;
+      margin-bottom: 1rem;
+    }
+
+    .t-txt {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .95rem;
+      color: var(--grey5);
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .t-who {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .t-av {
+      width: 36px;
+      height: 36px;
+      background: var(--black4);
+      border: 1px solid var(--grey2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--grey5);
+      flex-shrink: 0;
+    }
+
+    .t-nm {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .t-rl {
+      font-size: .7rem;
+      color: var(--grey4);
+      margin-top: .1rem;
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--black3);
+      padding: 7rem 4rem;
+      text-align: center;
+      border-top: 1px solid var(--grey1);
+      border-bottom: 1px solid var(--grey1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-band::before {
+      content: 'ADVISORYTIC';
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, .02);
+      letter-spacing: .05em;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .cta-in {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-in .eyebrow {
+      justify-content: center;
+    }
+
+    .cta-in .eyebrow::before {
+      display: none;
+    }
+
+    .cta-in .s-title {
+      margin: .8rem 0 1rem;
+    }
+
+    .cta-in p {
+      font-size: .9rem;
+      color: var(--grey4);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-btns {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--grey3);
+      color: var(--grey5);
+      padding: .9rem 2rem;
+      font-weight: 500;
+      font-size: .82rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: all .3s;
+      cursor: none;
+      letter-spacing: .05em;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--grey6);
+      color: var(--white);
+      background: rgba(255, 255, 255, .03);
+    }
+
+    /* ── CONTACTO ── */
+    .contacto {
+      background: var(--black2);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact-left .s-title {
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-left p {
+      font-size: .87rem;
+      color: var(--grey4);
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+
+    .c-items {
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+    }
+
+    .c-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .9rem;
+      padding: 1rem 1.2rem;
+      background: var(--black);
+      border: 1px solid var(--grey1);
+      transition: border-color .3s;
+    }
+
+    .c-item:hover {
+      border-color: var(--grey3);
+    }
+
+    .c-ico {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      background: var(--black4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+    }
+
+    .c-lbl {
+      font-size: .63rem;
+      color: var(--grey4);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .c-val {
+      font-size: .85rem;
+      color: var(--grey7);
+      margin-top: .2rem;
+      font-weight: 400;
+    }
+
+    /* FORM */
+    .form-panel {
+      background: var(--black);
+      border: 1px solid var(--grey1);
+      padding: 2.8rem;
+      position: relative;
+    }
+
+    .form-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 30%;
+      right: 30%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--grey3), transparent);
+    }
+
+    .form-ttl {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: 2rem;
+      font-weight: 700;
+    }
+
+    .fg {
+      margin-bottom: 1.1rem;
+    }
+
+    .fr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    label {
+      font-size: .63rem;
+      color: var(--grey4);
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: .45rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      background: var(--black3);
+      border: 1px solid var(--grey1);
+      padding: .75rem 1rem;
+      color: var(--grey7);
+      font-family: 'Outfit', sans-serif;
+      font-size: .88rem;
+      outline: none;
+      cursor: none;
+      transition: border-color .3s, background .3s;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--grey3);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--grey4);
+      background: var(--black4);
+    }
+
+    select option {
+      background: var(--black3);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .form-btn {
+      width: 100%;
+      background: var(--white);
+      color: var(--black);
+      border: none;
+      padding: 1rem;
+      font-size: .88rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      cursor: none;
+      font-family: 'Outfit', sans-serif;
+      transition: all .3s;
+      margin-top: .5rem;
+    }
+
+    .form-btn:hover {
+      background: var(--grey7);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, .08);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      padding: 5rem 4rem 2.5rem;
+      border-top: 1px solid var(--grey1);
+    }
+
+    .footer-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid var(--grey1);
+    }
+
+    .fb-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: .2em;
+      display: block;
+      margin-bottom: .4rem;
+    }
+
+    .fb-sub {
+      font-size: .6rem;
+      color: var(--grey4);
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .fb-p {
+      font-size: .8rem;
+      color: var(--grey4);
+      line-height: 1.75;
+    }
+
+    .fc h4 {
+      font-size: .67rem;
+      font-weight: 600;
+      color: var(--grey6);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 1.3rem;
+    }
+
+    .fc ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+    }
+
+    .fc ul li a {
+      font-size: .8rem;
+      color: var(--grey4);
+      text-decoration: none;
+      transition: color .3s;
+    }
+
+    .fc ul li a:hover {
+      color: var(--white);
+    }
+
+    .footer-bot {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bot p {
+      font-size: .73rem;
+      color: var(--grey3);
+    }
+
+    .footer-bot span {
+      color: var(--grey5);
+    }
+
+    /* ── WA ── */
+    .wa {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 52px;
+      height: 52px;
+      background: var(--black4);
+      border: 1px solid var(--grey2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      z-index: 400;
+      text-decoration: none;
+      transition: all .3s;
+      animation: wafloat 4s ease-in-out infinite;
+    }
+
+    .wa:hover {
+      background: var(--black5);
+      border-color: var(--grey4);
+      transform: scale(1.1);
+    }
+
+    @keyframes wafloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        display: none;
+      }
+
+      .plat-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .proc-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width:768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 4.5rem 1.5rem;
+      }
+
+      .hero {
+        padding: 7rem 1.5rem 4rem;
+      }
+
+      .srv-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .test-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .div-line {
+        margin: 0 1.5rem;
+      }
+
+      .fr {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-nums {
+        gap: 1.8rem;
+      }
+
+      .num-v {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-wordmark">
+      <div class="lw-top">ADVISORYTIC</div>
+      <div class="lw-bot">EduExpert · Asesoría Educativa Virtual</div>
+    </div>
+    <div class="loader-track">
+      <div class="loader-fill"></div>
+    </div>
+  </div>
+
+  <!-- CURSORS -->
+  <div id="dot"></div>
+  <div id="ring"></div>
+
+  <!-- WA -->
+  <a href="https://wa.me/8296584840" class="wa" title="WhatsApp">💬</a>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-brand">
+      <span class="brand-main">Advisorytic EduExpert</span>
+      <span class="brand-sub">Asesoría Educativa Virtual de Élite</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#plataformas">Plataformas</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#testimonios">Testimonios</a></li>
+      <li><a href="#contacto" class="nav-btn">Consulta Gratis</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════════════ HERO ══════════════════ -->
+  <section class="hero" id="inicio">
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+
+      <!-- LEFT -->
+      <div>
+        <div class="hero-pill"><span class="pill-dot"></span>+20 Años en Educación Virtual · Resultados Garantizados
+        </div>
+        <h1 class="hero-h1">
+          Tu trayectoria<br>
+          académica,<br>
+          <span class="it">redefinida.</span>
+        </h1>
+        <p class="hero-p">
+          En <strong>ADVISORYTIC EDUEXPERT</strong> convertimos los retos académicos en logros concretos. Tesis,
+          monográficos, dominio de plataformas virtuales y acompañamiento experto desde el primer día.
+        </p>
+        <div class="hero-acts">
+          <a href="#contacto" class="btn-main">Comenzar Ahora →</a>
+          <a href="#servicios" class="btn-ghost-link">Ver servicios</a>
+        </div>
+        <div class="hero-nums">
+          <div>
+            <div class="num-v">+500</div>
+            <div class="num-l">Tesis aprobadas</div>
+          </div>
+          <div>
+            <div class="num-v">20+</div>
+            <div class="num-l">Años de exp.</div>
+          </div>
+          <div>
+            <div class="num-v">98%</div>
+            <div class="num-l">Tasa de éxito</div>
+          </div>
+          <div>
+            <div class="num-v">24h</div>
+            <div class="num-l">Resp. máxima</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="hero-right">
+        <div class="h-card">
+          <div class="hc-top">
+            <div class="hc-av">AE</div>
+            <div>
+              <div class="hc-name">ADVISORYTIC EDUEXPERT</div>
+              <div class="hc-role">Asesor Senior · Educación Virtual &amp; Investigación</div>
+            </div>
+          </div>
+          <div class="hc-tags">
+            <span class="tag">Tesis Doctoral</span>
+            <span class="tag">Blackboard</span>
+            <span class="tag">Moodle</span>
+            <span class="tag">APA 7ma Ed.</span>
+            <span class="tag">Investigación</span>
+            <span class="tag">Canvas LMS</span>
+            <span class="tag">SPSS / R</span>
+            <span class="tag">Zoom · Teams</span>
+          </div>
+          <div class="hc-stats">
+            <div class="hcs">
+              <div class="hcs-n">500+</div>
+              <div class="hcs-l">Estudiantes</div>
+            </div>
+            <div class="hcs">
+              <div class="hcs-n">6</div>
+              <div class="hcs-l">Plataformas</div>
+            </div>
+            <div class="hcs">
+              <div class="hcs-n">100%</div>
+              <div class="hcs-l">Virtual</div>
+            </div>
+          </div>
+          <div class="online-badge">
+            <div class="ob-dot"></div>
+            Sesiones disponibles hoy
+          </div>
+        </div>
+
+        <div class="skill-rows" style="margin-top:3rem;">
+          <div class="sk-row"><span class="sk-name">Metodología Invest.</span>
+            <div class="sk-track">
+              <div class="sk-fill" data-w="97"></div>
+            </div><span class="sk-pct">97%</span>
+          </div>
+          <div class="sk-row"><span class="sk-name">Blackboard / Moodle</span>
+            <div class="sk-track">
+              <div class="sk-fill" data-w="95"></div>
+            </div><span class="sk-pct">95%</span>
+          </div>
+          <div class="sk-row"><span class="sk-name">Redacción Académica</span>
+            <div class="sk-track">
+              <div class="sk-fill" data-w="98"></div>
+            </div><span class="sk-pct">98%</span>
+          </div>
+          <div class="sk-row"><span class="sk-name">Análisis Estadístico</span>
+            <div class="sk-track">
+              <div class="sk-fill" data-w="90"></div>
+            </div><span class="sk-pct">90%</span>
+          </div>
+          <div class="sk-row"><span class="sk-name">Diseño Instruccional</span>
+            <div class="sk-track">
+              <div class="sk-fill" data-w="93"></div>
+            </div><span class="sk-pct">93%</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════ SERVICIOS ══════════════════ -->
+  <section class="servicios" id="servicios">
+    <div class="s-inner">
+      <div class="s-head reveal">
+        <div class="eyebrow">Nuestros Servicios</div>
+        <h2 class="s-title">Soluciones académicas<br><em>a tu medida</em></h2>
+        <p>Acompañamiento experto en cada etapa de tu camino académico o docente, adaptado a tus plazos y necesidades
+          reales.</p>
+      </div>
+      <div class="srv-grid">
+        <div class="srv-card reveal">
+          <div class="srv-num">01</div>
+          <div class="srv-ico">📝</div>
+          <div class="srv-h">Asesoría en Tesis</div>
+          <p class="srv-p">Acompañamiento completo desde el planteamiento hasta la defensa exitosa.</p>
+          <ul class="srv-ul">
+            <li>Formulación del problema e hipótesis</li>
+            <li>Marco teórico y revisión bibliográfica</li>
+            <li>Diseño metodológico (cuanti/cuali/mixto)</li>
+            <li>Análisis e interpretación de resultados</li>
+            <li>Simulacro de defensa oral</li>
+          </ul>
+        </div>
+        <div class="srv-card reveal">
+          <div class="srv-num">02</div>
+          <div class="srv-ico">📋</div>
+          <div class="srv-h">Monográficos e Informes</div>
+          <p class="srv-p">Orientación en la elaboración y corrección de monografías e informes técnicos.</p>
+          <ul class="srv-ul">
+            <li>Estructura y organización del contenido</li>
+            <li>Normas APA 7ma, MLA, Chicago, ISO</li>
+            <li>Corrección de estilo y ortografía</li>
+            <li>Gestión de citas y referencias</li>
+            <li>Revisión con herramienta antiplagios</li>
+          </ul>
+        </div>
+        <div class="srv-card reveal">
+          <div class="srv-num">03</div>
+          <div class="srv-ico">💻</div>
+          <div class="srv-h">Plataformas LMS</div>
+          <p class="srv-p">Capacitación y soporte técnico en Blackboard, Moodle y cualquier entorno LMS.</p>
+          <ul class="srv-ul">
+            <li>Configuración y diseño del aula virtual</li>
+            <li>Creación de contenidos interactivos H5P</li>
+            <li>Gestión de evaluaciones y rúbricas</li>
+            <li>Resolución de problemas técnicos urgentes</li>
+            <li>Optimización del flujo del curso</li>
+          </ul>
+        </div>
+        <div class="srv-card reveal">
+          <div class="srv-num">04</div>
+          <div class="srv-ico">🎥</div>
+          <div class="srv-h">Clases Virtuales</div>
+          <p class="srv-p">Diseño, impartición y mejora de clases online efectivas y con alto impacto pedagógico.</p>
+          <ul class="srv-ul">
+            <li>Zoom, Teams y Google Meet</li>
+            <li>Diseño de materiales didácticos digitales</li>
+            <li>Aula invertida y metodologías activas</li>
+            <li>Evaluación formativa y sumativa online</li>
+            <li>Grabación y edición de clases</li>
+          </ul>
+        </div>
+        <div class="srv-card reveal">
+          <div class="srv-num">05</div>
+          <div class="srv-ico">📊</div>
+          <div class="srv-h">Análisis Estadístico</div>
+          <p class="srv-p">Procesamiento e interpretación de datos para investigaciones y proyectos.</p>
+          <ul class="srv-ul">
+            <li>SPSS, R, Excel estadístico y Stata</li>
+            <li>Tablas y gráficas profesionales</li>
+            <li>Validación de instrumentos (Alpha Cronbach)</li>
+            <li>Regresión, correlación y ANOVA</li>
+            <li>Interpretación orientada a la narrativa</li>
+          </ul>
+        </div>
+        <div class="srv-card reveal">
+          <div class="srv-num">06</div>
+          <div class="srv-ico">🏆</div>
+          <div class="srv-h">Tutoría Personalizada</div>
+          <p class="srv-p">Sesiones individuales diseñadas para tu ritmo, tu calendario y tus metas.</p>
+          <ul class="srv-ul">
+            <li>Sesiones 1 a 1 por videollamada</li>
+            <li>Seguimiento semanal con cronograma</li>
+            <li>Material de apoyo exclusivo en PDF</li>
+            <li>Canal WhatsApp de respuesta rápida</li>
+            <li>Corrección de borradores en 24 horas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="div-line"></div>
+
+  <!-- ══════════════════ PLATAFORMAS ══════════════════ -->
+  <section class="plataformas" id="plataformas">
+    <div class="s-inner">
+      <div class="plat-layout">
+        <div class="plat-left reveal">
+          <div class="eyebrow">Plataformas Digitales</div>
+          <h2 class="s-title">Dominamos el<br><em>ecosistema virtual</em></h2>
+          <p>Veinte años de evolución tecnológica en educación nos dan un conocimiento profundo de todas las plataformas
+            que tu institución utiliza.</p>
+          <div class="plat-feat">
+            <div class="pf-ico">⚡</div>
+            <div class="pf-txt">
+              <h4>Soporte técnico inmediato</h4>
+              <p>Resolvemos problemas el mismo día, sin burocracia ni esperas.</p>
+            </div>
+          </div>
+          <div class="plat-feat">
+            <div class="pf-ico">🎯</div>
+            <div class="pf-txt">
+              <h4>Capacitación orientada a objetivos</h4>
+              <p>Enseñamos a usar la plataforma para alcanzar metas pedagógicas reales.</p>
+            </div>
+          </div>
+          <div class="plat-feat">
+            <div class="pf-ico">🔄</div>
+            <div class="pf-txt">
+              <h4>Acompañamiento continuo</h4>
+              <p>Disponibles cuando lo necesites, más allá de la sesión inicial.</p>
+            </div>
+          </div>
+        </div>
+        <div class="plat-grid reveal">
+          <div class="plat-item">
+            <div class="plat-ico-box">🟦</div>
+            <div>
+              <div class="plat-nm">Blackboard</div>
+              <p class="plat-ds">Aulas, calificaciones, foros, exámenes y contenido interactivo</p>
+            </div>
+          </div>
+          <div class="plat-item">
+            <div class="plat-ico-box">🟠</div>
+            <div>
+              <div class="plat-nm">Moodle</div>
+              <p class="plat-ds">Cursos, H5P, quizzes, recursos, insignias y seguimiento</p>
+            </div>
+          </div>
+          <div class="plat-item">
+            <div class="plat-ico-box">🟢</div>
+            <div>
+              <div class="plat-nm">Google Classroom</div>
+              <p class="plat-ds">Tareas, Drive, Docs y Meet integrados en un solo flujo</p>
+            </div>
+          </div>
+          <div class="plat-item">
+            <div class="plat-ico-box">🔷</div>
+            <div>
+              <div class="plat-nm">Microsoft Teams</div>
+              <p class="plat-ds">Canales de clase, reuniones en vivo y trabajo colaborativo</p>
+            </div>
+          </div>
+          <div class="plat-item">
+            <div class="plat-ico-box">🔵</div>
+            <div>
+              <div class="plat-nm">Zoom Education</div>
+              <p class="plat-ds">Seminarios, salas de grupos, encuestas y grabaciones</p>
+            </div>
+          </div>
+          <div class="plat-item">
+            <div class="plat-ico-box">🔴</div>
+            <div>
+              <div class="plat-nm">Canvas LMS</div>
+              <p class="plat-ds">Módulos, rutas de aprendizaje, SpeedGrader y analytics</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="div-line"></div>
+
+  <!-- ══════════════════ PROCESO ══════════════════ -->
+  <section class="proceso" id="proceso">
+    <div class="s-inner">
+      <div class="proc-layout">
+        <div class="proc-left reveal">
+          <div class="eyebrow">Metodología</div>
+          <h2 class="s-title">Un proceso<br><em>probado</em> y<br>transparente</h2>
+          <p>Desde el primer contacto hasta la entrega final, cada paso está diseñado para maximizar tus resultados y
+            minimizar el estrés.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-n">01</div>
+            <div>
+              <div class="step-h">Consulta de Diagnóstico Gratuita</div>
+              <p class="step-p">Sesión inicial sin costo para evaluar tu situación, objetivos y plazos. Analizamos el
+                alcance antes de cualquier compromiso.</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="step-n">02</div>
+            <div>
+              <div class="step-h">Plan de Trabajo Personalizado</div>
+              <p class="step-p">Cronograma detallado con hitos claros, entregables medibles y fechas de revisión
+                ajustadas a tus plazos institucionales.</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="step-n">03</div>
+            <div>
+              <div class="step-h">Sesiones de Asesoría en Línea</div>
+              <p class="step-p">Videollamadas semanales, revisión de documentos en tiempo real y retroalimentación
+                detallada en cada avance.</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="step-n">04</div>
+            <div>
+              <div class="step-h">Seguimiento Continuo</div>
+              <p class="step-p">Canal permanente vía WhatsApp y correo para resolver dudas entre sesiones. Respuesta en
+                menos de 24 horas.</p>
+            </div>
+          </div>
+          <div class="step reveal">
+            <div class="step-n">05</div>
+            <div>
+              <div class="step-h">Entrega Final y Preparación</div>
+              <p class="step-p">Verificamos todos los estándares requeridos. Realizamos simulacros de defensa y
+                preparación para la presentación ante el jurado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ TESTIMONIOS ══════════════════ -->
+  <section class="testimonios" id="testimonios">
+    <div class="s-inner">
+      <div class="test-top reveal">
+        <div class="eyebrow">Testimonios</div>
+        <h2 class="s-title">Voces de <em>éxito real</em></h2>
+      </div>
+      <div class="test-grid">
+        <div class="test-card reveal">
+          <div class="tq">"</div>
+          <div class="t-stars">★★★★★</div>
+          <p class="t-txt">Logré terminar mi tesis de maestría en tiempo récord. La orientación metodológica fue tan
+            sólida que el comité la aprobó en la primera revisión sin correcciones mayores.</p>
+          <div class="t-who">
+            <div class="t-av">MR</div>
+            <div>
+              <div class="t-nm">María Rodríguez</div>
+              <div class="t-rl">Maestría en Gestión Educativa — UASD</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card reveal">
+          <div class="tq">"</div>
+          <div class="t-stars">★★★★★</div>
+          <p class="t-txt">Nunca había usado Blackboard. En dos sesiones ya dominaba todas las funciones:
+            calificaciones, foros, exámenes. El soporte técnico fue verdaderamente excepcional.</p>
+          <div class="t-who">
+            <div class="t-av">JP</div>
+            <div>
+              <div class="t-nm">José Pérez</div>
+              <div class="t-rl">Docente Universitario — PUCMM</div>
+            </div>
+          </div>
+        </div>
+        <div class="test-card reveal">
+          <div class="tq">"</div>
+          <div class="t-stars">★★★★★</div>
+          <p class="t-txt">Tenía un informe técnico complejo con una semana de plazo. Me guiaron estructura por
+            estructura y el resultado superó las expectativas de mis evaluadores.</p>
+          <div class="t-who">
+            <div class="t-av">AC</div>
+            <div>
+              <div class="t-nm">Ana Castro</div>
+              <div class="t-rl">Ingeniería Industrial — INTEC</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ CTA ══════════════════ -->
+  <div class="cta-band">
+    <div class="cta-in">
+      <div class="eyebrow reveal">Da el Primer Paso Hoy</div>
+      <h2 class="s-title reveal">¿Listo para <em>transformar</em><br>tu trayectoria académica?</h2>
+      <p class="reveal">La primera consulta es completamente gratuita y sin ningún compromiso. Cuéntanos tu caso y
+        diseñamos juntos el camino al éxito.</p>
+      <div class="cta-btns reveal">
+        <a href="#contacto" class="btn-main">Solicitar Consulta Gratis</a>
+        <a href="https://wa.me/8296584840" class="btn-outline">💬 WhatsApp Directo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ CONTACTO ══════════════════ -->
+  <section class="contacto" id="contacto">
+    <div class="s-inner">
+      <div class="contact-grid">
+        <div class="contact-left reveal">
+          <div class="eyebrow">Contáctanos</div>
+          <h2 class="s-title">Hablemos de<br><em>tu proyecto</em></h2>
+          <p>Estamos disponibles para acompañarte en tu proceso académico. Escríbenos y comenzamos cuando tú quieras.
+          </p>
+          <div class="c-items">
+            <div class="c-item">
+              <div class="c-ico">📱</div>
+              <div>
+                <div class="c-lbl">WhatsApp / Teléfono</div>
+                <div class="c-val">+1 (829)-658-4840</div>
+              </div>
+            </div>
+            <div class="c-item">
+              <div class="c-ico">📧</div>
+              <div>
+                <div class="c-lbl">Correo Electrónico</div>
+                <div class="c-val">info@advisoryticedulexpert.com</div>
+              </div>
+            </div>
+            <div class="c-item">
+              <div class="c-ico">🕐</div>
+              <div>
+                <div class="c-lbl">Horario de Atención</div>
+                <div class="c-val">Lunes – Sábado · 8:00 AM – 9:00 PM</div>
+              </div>
+            </div>
+            <div class="c-item">
+              <div class="c-ico">🌎</div>
+              <div>
+                <div class="c-lbl">Modalidad</div>
+                <div class="c-val">100% Virtual · Todo el mundo hispanohablante</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-panel reveal">
+          <div class="form-ttl">Solicita tu consulta gratuita</div>
+          <div class="fr">
+            <div class="fg"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+            <div class="fg"><label>Apellido</label><input type="text" placeholder="Tu apellido"></div>
+          </div>
+          <div class="fg"><label>Correo Electrónico</label><input type="email" placeholder="tu@correo.com"></div>
+          <div class="fg"><label>WhatsApp</label><input type="tel" placeholder="+1 (809) 000-0000"></div>
+          <div class="fg">
+            <label>Tipo de Servicio</label>
+            <select>
+              <option value="">Selecciona un servicio...</option>
+              <option>Asesoría en Tesis de Grado</option>
+              <option>Asesoría en Tesis de Maestría</option>
+              <option>Asesoría en Tesis Doctoral</option>
+              <option>Monográfico o Informe Académico</option>
+              <option>Blackboard / Moodle / Canvas</option>
+              <option>Clases Virtuales y Diseño Instruccional</option>
+              <option>Análisis Estadístico</option>
+              <option>Tutoría Personalizada</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Cuéntanos tu situación</label>
+            <textarea placeholder="Describe brevemente tu proyecto, plazos y lo que necesitas..."></textarea>
+          </div>
+          <button class="form-btn" onclick="submitForm(this)">Solicitar Consulta Gratuita →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <span class="fb-name">ADVISORYTIC EDUEXPERT</span>
+        <span class="fb-sub">Asesoría Educativa Virtual de Élite</span>
+        <p class="fb-p">Más de 20 años transformando procesos académicos con excelencia, compromiso y resultados
+          medibles para estudiantes y docentes del mundo hispanohablante.</p>
+      </div>
+      <div class="fc">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#">Asesoría en Tesis</a></li>
+          <li><a href="#">Monográficos</a></li>
+          <li><a href="#">Plataformas LMS</a></li>
+          <li><a href="#">Clases Virtuales</a></li>
+          <li><a href="#">Análisis Estadístico</a></li>
+          <li><a href="#">Tutoría 1 a 1</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Plataformas</h4>
+        <ul>
+          <li><a href="#">Blackboard</a></li>
+          <li><a href="#">Moodle</a></li>
+          <li><a href="#">Canvas LMS</a></li>
+          <li><a href="#">Google Classroom</a></li>
+          <li><a href="#">Microsoft Teams</a></li>
+          <li><a href="#">Zoom Education</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="#">Blog Educativo</a></li>
+          <li><a href="#">Guías APA 7ma Ed.</a></li>
+          <li><a href="#">Preguntas Frecuentes</a></li>
+          <li><a href="#">Política de Privacidad</a></li>
+          <li><a href="#">Términos de Servicio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p>© 2025 <span>ADVISORYTIC EDUEXPERT</span>. Todos los derechos reservados.</p>
+      <p>Diseñado para el <span>éxito académico</span></p>
+    </div>
+  </footer>
+
+  <script>
+    /* LOADER */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('gone');
+        document.querySelectorAll('.sk-fill').forEach(el => {
+          el.style.width = el.dataset.w + '%';
+        });
+      }, 1800);
+    });
+
+    /* CURSOR */
+    const dot = document.getElementById('dot');
+    const ring = document.getElementById('ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate(${mx - 3}px,${my - 3}px)`;
+    });
+    (function loop() {
+      rx += (mx - rx) * .11;
+      ry += (my - ry) * .11;
+      ring.style.transform = `translate(${rx - 14}px,${ry - 14}px)`;
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll('a,button,input,select,textarea,.srv-card,.plat-item,.test-card,.c-item').forEach(el => {
+      el.addEventListener('mouseenter', () => { ring.style.transform += ' scale(1.8)'; ring.style.opacity = '.8'; ring.style.borderColor = 'var(--grey6)'; });
+      el.addEventListener('mouseleave', () => { ring.style.opacity = '.5'; ring.style.borderColor = 'var(--grey4)'; });
+    });
+
+    /* SCROLL REVEAL */
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('vis'), i * 65);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    /* SKILL BARS */
+    const skObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.sk-fill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+        }
+      });
+    }, { threshold: .3 });
+    const hr = document.querySelector('.hero-right');
+    if (hr) skObs.observe(hr);
+
+    /* NAV */
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').style.borderBottomColor =
+        window.scrollY > 60 ? 'rgba(255,255,255,.1)' : 'rgba(255,255,255,.07)';
+    });
+
+    /* FORM */
+    function submitForm(btn) {
+      btn.textContent = '✓ ¡Solicitud enviada! Te contactaremos pronto';
+      btn.style.background = '#3a3a3a';
+      btn.style.color = 'var(--white)';
+      btn.disabled = true;
+    }
+  </script>
+</body>
+
+</html>
